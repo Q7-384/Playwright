@@ -1,0 +1,17 @@
+import { test, expect } from '@playwright/test';
+
+test('has title', async ({ page }) => {
+  await page.goto('https://qainterview.netlify.app/');
+
+  // Expect a title "to contain" a substring.
+  await expect(page).toHaveTitle(/Login/);
+});
+
+test('successful login', async ({ page }) => {
+  await page.goto('https://qainterview.netlify.app/');
+
+  // Click the login button.
+  await page.getByPlaceholder('Email Address').fill('Q7-384');
+  await page.getByPlaceholder('Password').fill('Az123#@!');
+  await page.getByRole('button', { name: 'Login' }).click();
+});
